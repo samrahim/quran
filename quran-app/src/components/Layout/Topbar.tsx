@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '@/contexts/AuthContext'
 import './Topbar.css'
 
 interface Notification {
@@ -34,12 +36,19 @@ const mockNotifications: Notification[] = [
 ]
 
 export default function Topbar() {
+    const navigate = useNavigate()
+    const { user, logout } = useAuth()
     const [searchValue, setSearchValue] = useState('')
     const [showNotifications, setShowNotifications] = useState(false)
     const [showUserMenu, setShowUserMenu] = useState(false)
     const [unreadCount] = useState(
         mockNotifications.filter((n) => !n.read).length
     )
+
+    const handleLogout = () => {
+        logout()
+        navigate('/login')
+    }
 
     return (
         <header className="topbar">
@@ -135,18 +144,18 @@ export default function Topbar() {
                             setShowNotifications(false)
                         }}
                     >
-                        <div className="user-avatar-small">A</div>
-                        <span className="user-name-small">أحمد محمد</span>
+                        <div className="user-avatar-small">{user?.name?.charAt(0) || 'A'}</div>
+                        <span className="user-name-small">{user?.name || 'أحمد محمد'}</span>
                         <span className="dropdown-arrow">▼</span>
                     </button>
 
                     {showUserMenu && (
                         <div className="user-dropdown">
                             <div className="user-info-header">
-                                <div className="user-avatar-large">A</div>
+                                <div className="user-avatar-large">{user?.name?.charAt(0) || 'A'}</div>
                                 <div className="user-info-details">
-                                    <p className="user-name-large">أحمد محمد</p>
-                                    <p className="user-email">ahmed@school.com</p>
+                                    <p className="user-name-large">{user?.name || 'أحمد محمد'}</p>
+                                    <p className="user-email">{user?.email || 'ahmed@school.com'}</p>
                                 </div>
                             </div>
 
@@ -164,7 +173,7 @@ export default function Topbar() {
                                     <span>الوضع الليلي</span>
                                 </button>
                                 <hr className="menu-divider" />
-                                <button className="user-menu-item logout">
+                                <button className="user-menu-item logout" onClick={handleLogout}>
                                     <span className="menu-icon">🚪</span>
                                     <span>تسجيل الخروج</span>
                                 </button>

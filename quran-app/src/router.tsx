@@ -1,12 +1,22 @@
 import { createBrowserRouter } from 'react-router-dom'
 import Layout from '@/components/Layout/Layout'
+import { ProtectedRoute } from '@/components/ProtectedRoute'
 import Dashboard from '@/pages/Dashboard'
+import Login from '@/pages/Login'
 
 // Define route configuration
 export const routes = [
     {
+        path: '/login',
+        element: <Login />,
+    },
+    {
         path: '/',
-        element: <Layout />,
+        element: (
+            <ProtectedRoute>
+                <Layout />
+            </ProtectedRoute>
+        ),
         children: [
             {
                 index: true,

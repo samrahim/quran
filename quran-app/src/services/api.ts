@@ -37,13 +37,9 @@ interface ApiServiceConfig {
 class ApiService {
   private client: AxiosInstance;
   private baseURL: string;
-  private token: string | null = null;
-  private refreshToken: string | null = null;
 
   constructor(config: ApiServiceConfig) {
     this.baseURL = config.baseURL;
-    this.token = localStorage.getItem("authToken");
-    this.refreshToken = localStorage.getItem("refreshToken");
 
     // Create Axios instance
     this.client = axios.create({
@@ -66,8 +62,10 @@ class ApiService {
   private setupRequestInterceptor(): void {
     this.client.interceptors.request.use(
       (config: InternalAxiosRequestConfig) => {
-        if (this.token) {
-          config.headers.Authorization = `Bearer ${this.token}`;
+        // Read token from localStorage each time for latest value
+        const token = localStorage.getItem("authToken");
+        if (token) {
+          config.headers.Authorization = `Bearer ${token}`;
         }
         return config;
       },
@@ -123,18 +121,20 @@ class ApiService {
    * Attempt to refresh the authentication token
    */
   private async refreshAuthToken(): Promise<boolean> {
-    if (!this.refreshToken) {
+    const refreshToken = localStorage.getItem("refreshToken");
+    if (!refreshToken) {
       return false;
     }
 
     try {
       const response = await axios.post<{
-        token: string;
+        access_token: string;
         refresh_token: string;
-      }>(`${this.baseURL}/auth/refresh`, { refresh_token: this.refreshToken });
+        expires_in: number;
+      }>(`${this.baseURL}/auth/refresh`, { refresh_token: refreshToken });
 
-      const { token, refresh_token } = response.data;
-      this.setTokens(token, refresh_token);
+      const { access_token, refresh_token } = response.data;
+      this.setTokens(access_token, refresh_token);
       return true;
     } catch (error) {
       return false;
@@ -145,8 +145,6 @@ class ApiService {
    * Set authentication tokens and store in localStorage
    */
   setTokens(token: string, refreshToken: string): void {
-    this.token = token;
-    this.refreshToken = refreshToken;
     localStorage.setItem("authToken", token);
     localStorage.setItem("refreshToken", refreshToken);
   }
@@ -155,8 +153,6 @@ class ApiService {
    * Clear authentication tokens
    */
   clearTokens(): void {
-    this.token = null;
-    this.refreshToken = null;
     localStorage.removeItem("authToken");
     localStorage.removeItem("refreshToken");
   }
@@ -165,14 +161,14 @@ class ApiService {
    * Get current authentication token
    */
   getToken(): string | null {
-    return this.token;
+    return localStorage.getItem("authToken");
   }
 
   /**
    * Check if user is authenticated
    */
   isAuthenticated(): boolean {
-    return !!this.token;
+    return !!localStorage.getItem("authToken");
   }
 
   // ============================================================================

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { useAuth } from '@/contexts/AuthContext'
 import './Sidebar.css'
 
 interface NavItem {
@@ -65,6 +66,7 @@ const navigationItems: NavItem[] = [
 ]
 
 export default function Sidebar() {
+    const { user } = useAuth()
     const [expandedMenu, setExpandedMenu] = useState<string | null>(null)
     const location = useLocation()
 
@@ -128,10 +130,10 @@ export default function Sidebar() {
 
             <div className="sidebar-footer">
                 <div className="user-info">
-                    <div className="user-avatar">A</div>
+                    <div className="user-avatar">{user?.name?.charAt(0) || 'A'}</div>
                     <div className="user-details">
-                        <p className="user-name">Admin</p>
-                        <p className="user-role">Super Admin</p>
+                        <p className="user-name">{user?.name || 'Admin'}</p>
+                        <p className="user-role">{user?.role === 'super_admin' ? 'Super Admin' : 'User'}</p>
                     </div>
                 </div>
             </div>
