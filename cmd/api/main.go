@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"syscall"
 	"time"
 
@@ -93,6 +94,12 @@ func main() {
 		c.Next()
 	})
 
+	r.GET("", func(c *gin.Context) {
+		// return quran_school_connected.html for root path to show the app is running (useful for health checks)
+		wd, _ := os.Getwd()
+		c.File(filepath.Join(wd, "quran_school_connected.html"))
+	})
+
 	// -- Health ------------------------------------------------
 	r.GET("/health", func(c *gin.Context) {
 		if err := pool.Ping(c.Request.Context()); err != nil {
@@ -117,7 +124,6 @@ func main() {
 	{
 		authed.POST("/auth/logout", authH.Logout)
 		authed.GET("/me", authH.Me)
-
 		// -- Groups --------------------------------------------
 		grp := authed.Group("/groups", middleware.RequireNotAccountant())
 		{
