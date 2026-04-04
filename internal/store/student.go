@@ -31,19 +31,19 @@ func CreateStudent(ctx context.Context, tx pgx.Tx, schoolID uuid.UUID, r *model.
 		INSERT INTO students
 		       (school_id, full_name, date_of_birth, guardian_name,
 		        enrollment_date, memorized_parts, level_on_entry,
-		        monthly_fee, fee_exemption, notes, gender, username, password_plain, guardian_id)
-		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+		        monthly_fee, fee_exemption, notes, gender, username, password_plain)
+		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
 		RETURNING id, school_id, full_name, date_of_birth, guardian_name,
 		          enrollment_date, memorized_parts, level_on_entry,
-		          monthly_fee, fee_exemption, status, notes, gender, username, password_plain, guardian_id,
+		          monthly_fee, fee_exemption, status, notes, gender, username, password_plain,
 		          is_archived, archived_at, created_at, updated_at
 	`, schoolID, r.FullName, r.DateOfBirth, r.GuardianName,
 		enrollDate, memorized, r.LevelOnEntry,
-		r.MonthlyFee, exemption, r.Notes, r.Gender, r.Username, r.PasswordPlain, r.GuardianID,
+		r.MonthlyFee, exemption, r.Notes, r.Gender, r.Username, r.PasswordPlain,
 	).Scan(
 		&s.ID, &s.SchoolID, &s.FullName, &s.DateOfBirth, &s.GuardianName,
 		&s.EnrollmentDate, &s.MemorizedParts, &s.LevelOnEntry,
-		&s.MonthlyFee, &s.FeeExemption, &s.Status, &s.Notes, &s.Gender, &s.Username, &s.PasswordPlain, &s.GuardianID,
+		&s.MonthlyFee, &s.FeeExemption, &s.Status, &s.Notes, &s.Gender, &s.Username, &s.PasswordPlain,
 		&s.IsArchived, &s.ArchivedAt, &s.CreatedAt, &s.UpdatedAt,
 	)
 	if err != nil {
@@ -67,13 +67,14 @@ func ListStudents(ctx context.Context, tx pgx.Tx, f model.ListStudentsFilter, p 
 		  AND ($4 = '' OR s.full_name ILIKE '%' || $4 || '%')
 		  AND ($5 = '' OR s.gender = $5)
 	`, f.IncludeArchived, f.Status, f.GroupID, f.Search, f.Gender).Scan(&total); err != nil {
+		fmt.Printf("err: %v\n", err)
 		return nil, 0, fmt.Errorf("store.ListStudents count: %w", err)
 	}
 
 	rows, err := tx.Query(ctx, `
 		SELECT s.id, s.school_id, s.full_name, s.date_of_birth, s.guardian_name,
 		       s.enrollment_date, s.memorized_parts, s.level_on_entry,
-		       s.monthly_fee, s.fee_exemption, s.status, s.notes, s.gender, s.username, s.password_plain, s.guardian_id,
+		       s.monthly_fee, s.fee_exemption, s.status, s.notes, s.gender, s.username, s.password_plain, 
 		       s.is_archived, s.archived_at, s.created_at, s.updated_at
 		FROM   students s
 		WHERE ($1 OR s.is_archived = FALSE)
@@ -88,6 +89,7 @@ func ListStudents(ctx context.Context, tx pgx.Tx, f model.ListStudentsFilter, p 
 		LIMIT  $6 OFFSET $7
 	`, f.IncludeArchived, f.Status, f.GroupID, f.Search, f.Gender, p.Limit, p.Offset)
 	if err != nil {
+		fmt.Printf("err: %v\n", err)
 		return nil, 0, fmt.Errorf("store.ListStudents: %w", err)
 	}
 	defer rows.Close()
@@ -98,9 +100,10 @@ func ListStudents(ctx context.Context, tx pgx.Tx, f model.ListStudentsFilter, p 
 		if err := rows.Scan(
 			&s.ID, &s.SchoolID, &s.FullName, &s.DateOfBirth, &s.GuardianName,
 			&s.EnrollmentDate, &s.MemorizedParts, &s.LevelOnEntry,
-			&s.MonthlyFee, &s.FeeExemption, &s.Status, &s.Notes, &s.Gender, &s.Username, &s.PasswordPlain, &s.GuardianID,
+			&s.MonthlyFee, &s.FeeExemption, &s.Status, &s.Notes, &s.Gender, &s.Username, &s.PasswordPlain,
 			&s.IsArchived, &s.ArchivedAt, &s.CreatedAt, &s.UpdatedAt,
 		); err != nil {
+			fmt.Printf("err: %v\n", err)
 			return nil, 0, fmt.Errorf("store.ListStudents scan: %w", err)
 		}
 		list = append(list, s)
@@ -401,8 +404,3 @@ func TeacherCanAccessStudent(ctx context.Context, tx pgx.Tx, teacherUserID, stud
 	}
 	return ok, nil
 }
-
-
-
-
-

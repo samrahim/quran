@@ -1,5 +1,5 @@
 # ── Build stage ───────────────────────────────────────────────
-FROM golang:1.22-alpine AS builder
+FROM golang:1.25-alpine AS builder
 
 RUN apk add --no-cache git ca-certificates tzdata
 
@@ -10,6 +10,7 @@ WORKDIR /app
 #   go mod tidy
 # on a machine with internet access (see README).
 COPY go.mod go.sum ./
+ENV GOPROXY=direct
 RUN go mod download && go mod verify
 
 COPY . .

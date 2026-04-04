@@ -146,6 +146,9 @@ CREATE TABLE IF NOT EXISTS students (
     status           TEXT          NOT NULL DEFAULT 'active'
                      CHECK (status IN ('active', 'inactive', 'graduated', 'transferred')),
     notes            TEXT,
+    gender           TEXT,
+    username         TEXT,
+    password_plain   TEXT,
     is_archived      BOOLEAN       NOT NULL DEFAULT FALSE,
     archived_at      TIMESTAMPTZ,
     created_at       TIMESTAMPTZ   NOT NULL DEFAULT NOW(),

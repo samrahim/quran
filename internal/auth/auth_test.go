@@ -1,6 +1,7 @@
 package auth_test
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/quran-school/api/internal/auth"
@@ -8,8 +9,9 @@ import (
 
 func TestHashAndCheckPassword(t *testing.T) {
 	password := "Admin1234!"
-
 	hash, err := auth.HashPassword(password)
+	fmt.Println("---------------------------------")
+	fmt.Println(hash)
 	if err != nil {
 		t.Fatalf("HashPassword error: %v", err)
 	}

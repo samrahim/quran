@@ -36,6 +36,7 @@ func HashPassword(password string) (string, error) {
 
 // CheckPassword compares plaintext against a stored bcrypt hash.
 func CheckPassword(password, hash string) bool {
+
 	return bcrypt.CompareHashAndPassword([]byte(hash), []byte(password)) == nil
 }
 

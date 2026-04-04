@@ -1,10 +1,10 @@
 package handler
 
 import (
-	"time"
 	"context"
 	"fmt"
 	"net/http"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
@@ -33,6 +33,8 @@ func NewAuthHandler(cfg *config.Config, pool *db.Pool, svc *auth.Service) *AuthH
 // ─────────────────────────────────────────────────────────────
 
 func (h *AuthHandler) Login(c *gin.Context) {
+
+	fmt.Println("CHECK:", auth.CheckPassword("Admin1234!", "$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewdBPj2NdNMKYk2"))
 	var req model.LoginRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
@@ -49,9 +51,10 @@ func (h *AuthHandler) Login(c *gin.Context) {
 		return
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
-
+	print(req.Password)
 	user, hash, err := fetchUserByEmail(ctx, tx, req.Email)
 	if err != nil {
+
 		// Constant-time response: do not reveal whether the user exists.
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid credentials"})
 		return
@@ -230,35 +233,36 @@ func (h *AuthHandler) Me(c *gin.Context) {
 // Returns the user and bcrypt hash, or an error if not found / locked / inactive.
 func fetchUserByEmail(ctx context.Context, tx pgx.Tx, email string) (*model.User, string, error) {
 	var (
-		lockedUntil *time.Time
+		lockedUntil    *time.Time
 		failedAttempts int16
-		id           uuid.UUID
-		schoolID     *uuid.UUID
-		role         string
-		fullName     string
-		passwordHash string
-		isActive     bool
-		isArchived   bool
+		id             uuid.UUID
+		schoolID       *uuid.UUID
+		role           string
+		fullName       string
+		passwordHash   string
+		isActive       bool
+		isArchived     bool
 	)
 
 	err := tx.QueryRow(ctx, `
-        SELECT u.id,
-               u.school_id,
-               r.name,
-               u.full_name,
-               u.password_hash,
-               u.is_active,
-               COALESCE(u.is_archived, FALSE),
-               u.locked_until,
-               u.failed_attempts
-        FROM auth_user_by_email($1) AS u
-        JOIN roles r ON r.id = u.role_id
+    SELECT u.id,
+           u.school_id,
+           r.name,
+           u.full_name,
+           u.password_hash,
+           u.is_active,
+           COALESCE(u.is_archived, FALSE),
+           u.locked_until,
+           u.failed_attempts
+    FROM users u
+    JOIN roles r ON r.id = u.role_id
+    WHERE u.email = $1
 `, email).Scan(
-        &id, &schoolID, &role, &fullName,
-        &passwordHash, &isActive, &isArchived,
-        &lockedUntil, &failedAttempts,
-)
-	
+		&id, &schoolID, &role, &fullName,
+		&passwordHash, &isActive, &isArchived,
+		&lockedUntil, &failedAttempts,
+	)
+
 	if err != nil {
 		if err == pgx.ErrNoRows {
 			return nil, "", fmt.Errorf("user not found or locked")
@@ -266,12 +270,12 @@ func fetchUserByEmail(ctx context.Context, tx pgx.Tx, email string) (*model.User
 		return nil, "", fmt.Errorf("fetchUserByEmail: %w", err)
 	}
 	if lockedUntil != nil && lockedUntil.After(time.Now()) {
-    return nil, "", fmt.Errorf("user locked")
+		return nil, "", fmt.Errorf("user locked")
 	}
 	if !isActive || isArchived {
 		return nil, "", fmt.Errorf("account inactive or archived")
 	}
-	
+
 	return &model.User{
 		ID:       id,
 		SchoolID: schoolID,
