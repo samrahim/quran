@@ -1,6 +1,7 @@
 ﻿package handler
 
 import (
+	"encoding/json"
 	"net/http"
 	"time"
 
@@ -8,13 +9,18 @@ import (
 	"github.com/google/uuid"
 	"github.com/quran-school/api/internal/middleware"
 	"github.com/quran-school/api/internal/model"
+	"github.com/quran-school/api/internal/service"
 	"github.com/quran-school/api/internal/store"
 )
 
 // StudentHandler handles /students and /student-groups endpoints.
-type StudentHandler struct{}
+type StudentHandler struct {
+	ws *service.WebSocketService
+}
 
-func NewStudentHandler() *StudentHandler { return &StudentHandler{} }
+func NewStudentHandler(ws *service.WebSocketService) *StudentHandler {
+	return &StudentHandler{ws: ws}
+}
 
 // POST /students
 func (h *StudentHandler) Create(c *gin.Context) {
@@ -46,6 +52,14 @@ func (h *StudentHandler) Create(c *gin.Context) {
 		RecordID:  s.ID.String(),
 		NewValues: map[string]any{"full_name": s.FullName, "status": s.Status},
 	})
+
+	// Publish student_created event via WebSocket
+	wsMessage := gin.H{
+		"event": "student_created",
+		"data":  s,
+	}
+	msgBytes, _ := json.Marshal(wsMessage)
+	h.ws.Melody().Broadcast(msgBytes)
 
 	c.JSON(http.StatusCreated, s)
 }
@@ -130,6 +144,14 @@ func (h *StudentHandler) Update(c *gin.Context) {
 		return
 	}
 
+	// Publish student_updated event via WebSocket
+	wsMessage := gin.H{
+		"event": "student_updated",
+		"data":  s,
+	}
+	msgBytes, _ := json.Marshal(wsMessage)
+	h.ws.Melody().Broadcast(msgBytes)
+
 	nv := map[string]any{}
 	if req.FullName != nil {
 		nv["full_name"] = *req.FullName
@@ -184,6 +206,14 @@ func (h *StudentHandler) Archive(c *gin.Context) {
 		NewValues: map[string]any{"is_archived": true},
 	})
 
+	// Publish student_archived event via WebSocket
+	wsMessage := gin.H{
+		"event": "student_archived",
+		"data":  id,
+	}
+	msgBytes, _ := json.Marshal(wsMessage)
+	h.ws.Melody().Broadcast(msgBytes)
+
 	c.JSON(http.StatusOK, gin.H{"message": "student archived"})
 }
 
@@ -218,6 +248,14 @@ func (h *StudentHandler) AddGroup(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
+
+	// Publish student_group_added event via WebSocket
+	wsMessage := gin.H{
+		"event": "student_group_added",
+		"data":  sg,
+	}
+	msgBytes, _ := json.Marshal(wsMessage)
+	h.ws.Melody().Broadcast(msgBytes)
 
 	_ = store.InsertAudit(c.Request.Context(), tx, store.AuditParams{
 		SchoolID:  schoolPtr(schoolID),
@@ -302,7 +340,13 @@ func (h *StudentHandler) CloseGroup(c *gin.Context) {
 		NewValues: map[string]any{"end_date": endDate.Format("2006-01-02")},
 	})
 
+	// Publish student_group_closed event via WebSocket
+	wsMessage := gin.H{
+		"event": "student_group_closed",
+		"data":  sg,
+	}
+	msgBytes, _ := json.Marshal(wsMessage)
+	h.ws.Melody().Broadcast(msgBytes)
+
 	c.JSON(http.StatusOK, sg)
 }
-
-

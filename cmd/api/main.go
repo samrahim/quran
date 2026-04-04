@@ -18,6 +18,7 @@ import (
 	"github.com/quran-school/api/internal/middleware"
 	"github.com/quran-school/api/internal/migrate"
 	"github.com/quran-school/api/internal/model"
+	"github.com/quran-school/api/internal/service"
 )
 
 func main() {
@@ -63,8 +64,12 @@ func main() {
 	// -- Services + Handlers -----------------------------------
 	authSvc := auth.NewService(cfg)
 	authH := handler.NewAuthHandler(cfg, pool, authSvc)
+
+	// WebSocket Service
+	wsService := service.NewWebSocketService()
+
 	groupH := handler.NewGroupHandler()
-	studentH := handler.NewStudentHandler()
+	studentH := handler.NewStudentHandler(wsService)
 	attendH := handler.NewAttendanceHandler()
 	memH := handler.NewMemorizationHandler()
 	teacherH := handler.NewTeacherHandler()
@@ -99,6 +104,10 @@ func main() {
 		wd, _ := os.Getwd()
 		c.File(filepath.Join(wd, "quran_school_connected.html"))
 	})
+
+	// Register WebSocket routes
+	wsService.RegisterRoutes(r)
+	wsService.Start()
 
 	// -- Health ------------------------------------------------
 	r.GET("/health", func(c *gin.Context) {
@@ -313,6 +322,8 @@ func main() {
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	<-quit
 	log.Println("shutting down...")
+
+	wsService.Stop()
 
 	shutCtx, shutCancel := context.WithTimeout(baseCtx, 10*time.Second)
 	defer shutCancel()
