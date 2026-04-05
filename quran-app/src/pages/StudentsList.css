@@ -49,6 +49,122 @@
     background: #fef2f2;
 }
 
+/* Filter Section */
+.students-filter-section {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.students-filter-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.students-filter-search span {
+    font-size: 16px;
+    color: #64748b;
+}
+
+.students-filter-search input {
+    flex: 1;
+    max-width: 300px;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #333;
+    background: #f8fafc;
+}
+
+.students-filter-search input:focus {
+    outline: none;
+    border-color: #1d4ed8;
+    background: #fff;
+}
+
+.students-filter-search input::placeholder {
+    color: #94a3b8;
+}
+
+.students-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.students-filter-select {
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #333;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+.students-filter-select:focus {
+    outline: none;
+    border-color: #1d4ed8;
+    background: #fff;
+}
+
+.students-filter-age {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.students-filter-age-input {
+    width: 90px;
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #333;
+    background: #f8fafc;
+}
+
+.students-filter-age-input:focus {
+    outline: none;
+    border-color: #1d4ed8;
+    background: #fff;
+}
+
+.students-filter-age-input::placeholder {
+    color: #94a3b8;
+}
+
+.students-filter-age-separator {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0 2px;
+}
+
+.students-filter-reset {
+    padding: 8px 14px;
+    background: #f3f4f6;
+    color: #475569;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.students-filter-reset:hover {
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
 .students-table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -159,6 +275,72 @@
 }
 
 :root[data-theme='dark'] .students-page-header h1 {
+    color: #e2e8f0;
+}
+
+/* Dark mode for filter section */
+:root[data-theme='dark'] .students-filter-section {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+:root[data-theme='dark'] .students-filter-search span {
+    color: #94a3b8;
+}
+
+:root[data-theme='dark'] .students-filter-search input {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .students-filter-search input:focus {
+    background: #1e293b;
+    border-color: #60a5fa;
+}
+
+:root[data-theme='dark'] .students-filter-search input::placeholder {
+    color: #64748b;
+}
+
+:root[data-theme='dark'] .students-filter-select {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .students-filter-select:focus {
+    background: #1e293b;
+    border-color: #60a5fa;
+}
+
+:root[data-theme='dark'] .students-filter-age-input {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .students-filter-age-input:focus {
+    background: #1e293b;
+    border-color: #60a5fa;
+}
+
+:root[data-theme='dark'] .students-filter-age-input::placeholder {
+    color: #64748b;
+}
+
+:root[data-theme='dark'] .students-filter-age-separator {
+    color: #64748b;
+}
+
+:root[data-theme='dark'] .students-filter-reset {
+    background: #334155;
+    color: #cbd5e1;
+    border-color: #475569;
+}
+
+:root[data-theme='dark'] .students-filter-reset:hover {
+    background: #475569;
     color: #e2e8f0;
 }
 

@@ -23,6 +23,14 @@ export default function StudentsList() {
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
 
+    // Filter state
+    const [searchQuery, setSearchQuery] = useState('')
+    const [groupId, setGroupId] = useState('')
+    const [gender, setGender] = useState('')
+    const [status, setStatus] = useState('')
+    const [ageMin, setAgeMin] = useState('')
+    const [ageMax, setAgeMax] = useState('')
+
     const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))
     const offset = (page - 1) * PAGE_SIZE
 
@@ -32,7 +40,15 @@ export default function StudentsList() {
             setError(null)
 
             try {
-                const response = await studentService.getStudents(undefined, PAGE_SIZE, offset)
+                const filters: any = {}
+                if (searchQuery) filters.search = searchQuery
+                if (gender) filters.gender = gender
+                if (status) filters.status = status
+                if (groupId) filters.group_id = groupId
+                if (ageMin) filters.age_min = parseInt(ageMin)
+                if (ageMax) filters.age_max = parseInt(ageMax)
+
+                const response = await studentService.getStudents(filters, PAGE_SIZE, offset)
                 setStudents(response.data || [])
                 setTotal(response.meta?.total || 0)
             } catch (err: any) {
@@ -43,7 +59,12 @@ export default function StudentsList() {
         }
 
         loadStudents()
-    }, [offset])
+    }, [offset, searchQuery, gender, status, groupId, ageMin, ageMax])
+
+    // Reset to page 1 when filters change
+    useEffect(() => {
+        setPage(1)
+    }, [searchQuery, gender, status, groupId, ageMin, ageMax])
 
     const pageNumbers = useMemo(() => {
         const pages: number[] = []
@@ -62,6 +83,16 @@ export default function StudentsList() {
         return date.toLocaleDateString('ar-SA')
     }
 
+    const handleResetFilters = () => {
+        setSearchQuery('')
+        setGender('')
+        setStatus('')
+        setGroupId('')
+        setAgeMin('')
+        setAgeMax('')
+        setPage(1)
+    }
+
     return (
         <section className="students-page" dir="rtl">
             <div className="students-page-header">
@@ -70,6 +101,68 @@ export default function StudentsList() {
                     <p>عرض وإدارة جميع الطلاب المسجلين في النظام</p>
                 </div>
                 <div className="students-summary">إجمالي الطلاب: {total}</div>
+            </div>
+
+            {/* Filter Section */}
+            <div className="students-filter-section">
+                <div className="students-filter-search">
+                    <span>🔍</span>
+                    <input
+                        type="text"
+                        placeholder="بحث عن طالب..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                </div>
+
+                <div className="students-filter-group">
+                    <select
+                        className="students-filter-select"
+                        value={gender}
+                        onChange={(e) => setGender(e.target.value)}
+                    >
+                        <option value="">كل الجنسين</option>
+                        <option value="male">ذكر</option>
+                        <option value="female">أنثى</option>
+                    </select>
+
+                    <select
+                        className="students-filter-select"
+                        value={status}
+                        onChange={(e) => setStatus(e.target.value)}
+                    >
+                        <option value="">كل الحالات</option>
+                        <option value="active">نشط</option>
+                        <option value="inactive">غير نشط</option>
+                        <option value="archived">مؤرشف</option>
+                    </select>
+
+                    <div className="students-filter-age">
+                        <input
+                            type="number"
+                            className="students-filter-age-input"
+                            placeholder="العمر من"
+                            min="0"
+                            max="99"
+                            value={ageMin}
+                            onChange={(e) => setAgeMin(e.target.value)}
+                        />
+                        <span className="students-filter-age-separator">—</span>
+                        <input
+                            type="number"
+                            className="students-filter-age-input"
+                            placeholder="إلى"
+                            min="0"
+                            max="99"
+                            value={ageMax}
+                            onChange={(e) => setAgeMax(e.target.value)}
+                        />
+                    </div>
+
+                    <button type="button" className="students-filter-reset" onClick={handleResetFilters}>
+                        ✕ إعادة تعيين
+                    </button>
+                </div>
             </div>
 
             <div className="students-card">
