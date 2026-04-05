@@ -244,6 +244,29 @@
     background: #fee2e2;
 }
 
+.notification-item.student_created .notification-avatar {
+    background: #dcfce7;
+}
+
+.notification-item.student_updated .notification-avatar {
+    background: #dbeafe;
+}
+
+.notification-item.attendance .notification-avatar {
+    background: #fef3c7;
+}
+
+.notification-item.group_created .notification-avatar {
+    background: #f5e0ff;
+}
+
+.notification-title {
+    margin: 0 0 4px 0;
+    font-size: 13px;
+    color: #1f2937;
+    font-weight: 600;
+}
+
 .notification-content {
     flex: 1;
     min-width: 0;
@@ -286,6 +309,20 @@
 
 .view-all-btn:hover {
     color: #1d4ed8;
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.clear-btn:hover {
+    color: #dc2626;
 }
 
 /* User Menu */
@@ -548,4 +585,20 @@
 :root[data-theme='dark'] .user-menu-item.logout:hover {
     background: #7f1d1d;
     color: #fecaca;
+}
+
+:root[data-theme='dark'] .notification-item.student_created .notification-avatar {
+    background: #064e3b;
+}
+
+:root[data-theme='dark'] .notification-item.student_updated .notification-avatar {
+    background: #0c2d4d;
+}
+
+:root[data-theme='dark'] .notification-item.attendance .notification-avatar {
+    background: #4d3a0a;
+}
+
+:root[data-theme='dark'] .notification-item.group_created .notification-avatar {
+    background: #3f0f5e;
 }

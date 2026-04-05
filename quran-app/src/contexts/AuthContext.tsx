@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 import type { ReactNode } from 'react'
 import authService from '@/services/authService'
+import { wsService } from '@/services/websocket'
 
 interface User {
     id: string
@@ -88,6 +89,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             // Store user data
             localStorage.setItem('authUser', JSON.stringify(user))
             setUser(user)
+
+            // Connect to WebSocket after successful login
+            try {
+                await wsService.connect()
+            } catch (wsErr) {
+                console.warn('Failed to connect WebSocket:', wsErr)
+                // Don't fail login if WebSocket fails, but log it
+            }
         } catch (err: any) {
             const errorMessage = err.message || 'Login failed. Please check your credentials.'
             setError(errorMessage)
@@ -99,6 +108,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     const logout = () => {
+        // Disconnect WebSocket
+        wsService.disconnect()
+
         // Call logout API
         authService.logout().catch((err) => {
             console.warn('Logout API call failed:', err)

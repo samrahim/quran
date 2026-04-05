@@ -2,50 +2,26 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 import { useTheme } from '@/contexts/ThemeContext'
+import { useNotifications } from '@/contexts/NotificationsContext'
 import './Topbar.css'
 
-interface Notification {
-    id: string
-    message: string
-    timestamp: string
-    read: boolean
-    type: 'info' | 'success' | 'warning' | 'error'
+const notificationTypeEmoji: Record<string, string> = {
+    student_created: '🎓',
+    student_updated: '✏️',
+    attendance: '✓',
+    group_created: '👥',
+    info: '📋',
+    error: '❌',
 }
-
-const mockNotifications: Notification[] = [
-    {
-        id: '1',
-        message: 'New student registration pending approval',
-        timestamp: '5 minutes ago',
-        read: false,
-        type: 'info',
-    },
-    {
-        id: '2',
-        message: 'Teacher attendance recorded',
-        timestamp: '1 hour ago',
-        read: false,
-        type: 'success',
-    },
-    {
-        id: '3',
-        message: 'Fee payment overdue for 3 students',
-        timestamp: '2 hours ago',
-        read: true,
-        type: 'warning',
-    },
-]
 
 export default function Topbar() {
     const navigate = useNavigate()
     const { user, logout } = useAuth()
     const { isDark, toggleTheme } = useTheme()
+    const { notifications, unreadCount, markAsRead, clearNotifications } = useNotifications()
     const [searchValue, setSearchValue] = useState('')
     const [showNotifications, setShowNotifications] = useState(false)
     const [showUserMenu, setShowUserMenu] = useState(false)
-    const [unreadCount] = useState(
-        mockNotifications.filter((n) => !n.read).length
-    )
 
     const handleLogout = () => {
         logout()
@@ -89,31 +65,37 @@ export default function Topbar() {
                             <div className="dropdown-header">
                                 <h3>الإشعارات</h3>
                                 {unreadCount > 0 && (
-                                    <button className="mark-all-read-btn">
+                                    <button
+                                        type="button"
+                                        className="mark-all-read-btn"
+                                        onClick={() => {
+                                            notifications.forEach((n) => {
+                                                if (!n.read) markAsRead(n.id!)
+                                            })
+                                        }}
+                                    >
                                         وضع علامة على الكل كمقروء
                                     </button>
                                 )}
                             </div>
                             <div className="notification-list">
-                                {mockNotifications.length > 0 ? (
-                                    mockNotifications.map((notification) => (
+                                {notifications.length > 0 ? (
+                                    notifications.map((notification) => (
                                         <div
                                             key={notification.id}
-                                            className={`notification-item ${notification.type} ${!notification.read ? 'unread' : ''
-                                                }`}
+                                            className={`notification-item ${notification.type} ${!notification.read ? 'unread' : ''}`}
+                                            onClick={() => markAsRead(notification.id!)}
                                         >
                                             <div className="notification-avatar">
-                                                {notification.type === 'info' && '📋'}
-                                                {notification.type === 'success' && '✓'}
-                                                {notification.type === 'warning' && '⚠️'}
-                                                {notification.type === 'error' && '❌'}
+                                                {notificationTypeEmoji[notification.type] || '📌'}
                                             </div>
                                             <div className="notification-content">
+                                                <p className="notification-title">{notification.title}</p>
                                                 <p className="notification-message">
                                                     {notification.message}
                                                 </p>
                                                 <span className="notification-time">
-                                                    {notification.timestamp}
+                                                    {new Date(notification.timestamp).toLocaleTimeString('ar-SA')}
                                                 </span>
                                             </div>
                                         </div>
@@ -124,9 +106,17 @@ export default function Topbar() {
                                     </div>
                                 )}
                             </div>
-                            <div className="dropdown-footer">
-                                <button className="view-all-btn">عرض جميع الإشعارات</button>
-                            </div>
+                            {notifications.length > 0 && (
+                                <div className="dropdown-footer">
+                                    <button
+                                        type="button"
+                                        className="clear-btn"
+                                        onClick={() => clearNotifications()}
+                                    >
+                                        مسح جميع الإشعارات
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     )}
                 </div>

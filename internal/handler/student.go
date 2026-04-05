@@ -75,7 +75,7 @@ func (h *StudentHandler) Create(c *gin.Context) {
 		"data":  s,
 	}
 	msgBytes, _ := json.Marshal(wsMessage)
-	h.ws.Melody().Broadcast(msgBytes)
+	h.ws.M.Broadcast(msgBytes)
 
 	c.JSON(http.StatusCreated, s)
 }
@@ -166,7 +166,7 @@ func (h *StudentHandler) Update(c *gin.Context) {
 		"data":  s,
 	}
 	msgBytes, _ := json.Marshal(wsMessage)
-	h.ws.Melody().Broadcast(msgBytes)
+	h.ws.M.Broadcast(msgBytes)
 
 	nv := map[string]any{}
 	if req.FullName != nil {
@@ -228,7 +228,7 @@ func (h *StudentHandler) Archive(c *gin.Context) {
 		"data":  id,
 	}
 	msgBytes, _ := json.Marshal(wsMessage)
-	h.ws.Melody().Broadcast(msgBytes)
+	h.ws.M.Broadcast(msgBytes)
 
 	c.JSON(http.StatusOK, gin.H{"message": "student archived"})
 }
@@ -271,7 +271,7 @@ func (h *StudentHandler) AddGroup(c *gin.Context) {
 		"data":  sg,
 	}
 	msgBytes, _ := json.Marshal(wsMessage)
-	h.ws.Melody().Broadcast(msgBytes)
+	h.ws.M.Broadcast(msgBytes)
 
 	_ = store.InsertAudit(c.Request.Context(), tx, store.AuditParams{
 		SchoolID:  schoolPtr(schoolID),
@@ -362,7 +362,7 @@ func (h *StudentHandler) CloseGroup(c *gin.Context) {
 		"data":  sg,
 	}
 	msgBytes, _ := json.Marshal(wsMessage)
-	h.ws.Melody().Broadcast(msgBytes)
+	h.ws.M.Broadcast(msgBytes)
 
 	c.JSON(http.StatusOK, sg)
 }

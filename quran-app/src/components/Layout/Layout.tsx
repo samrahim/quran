@@ -1,11 +1,12 @@
 import { Outlet } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
+import NotificationsCenter from '../NotificationsCenter'
 import './Layout.css'
 
 /**
  * Main Layout Component
- * Wraps all pages with Sidebar, Topbar, and main content area
+ * Wraps all pages with Sidebar, Topbar, NotificationsCenter, and main content area
  */
 export default function Layout() {
     return (
@@ -17,6 +18,7 @@ export default function Layout() {
                     <Outlet />
                 </main>
             </div>
+            <NotificationsCenter />
         </div>
     )
 }

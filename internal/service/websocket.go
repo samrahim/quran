@@ -11,7 +11,7 @@ import (
 
 // WebSocketService manages WebSocket connections and messaging
 type WebSocketService struct {
-	m        *melody.Melody
+	M        *melody.Melody
 	mu       sync.RWMutex
 	sessions map[string]interface{} // Store session data if needed
 }
@@ -33,9 +33,17 @@ func NewWebSocketService() *WebSocketService {
 
 	// Initialize WebSocket service
 	ws := &WebSocketService{
-		m:        m,
+		M:        m,
 		sessions: make(map[string]interface{}),
 	}
+
+	// m.HandleConnect(func(s *melody.Session) {
+	// })
+
+	// m.HandleDisconnect(func(s *melody.Session) {
+	// 	// print client has been disconnected
+	// 	fmt.Println("client has been disconnected")
+	// })
 
 	log.Println("✓ WebSocket service initialized")
 	return ws
@@ -44,7 +52,7 @@ func NewWebSocketService() *WebSocketService {
 // RegisterRoutes registers WebSocket routes with the Gin router
 func (ws *WebSocketService) RegisterRoutes(r *gin.Engine) {
 	r.GET("/ws", func(c *gin.Context) {
-		ws.m.HandleRequest(c.Writer, c.Request)
+		ws.M.HandleRequest(c.Writer, c.Request)
 	})
 	log.Println("✓ WebSocket routes registered at /ws")
 }
@@ -60,11 +68,11 @@ func (ws *WebSocketService) Stop() {
 	defer ws.mu.Unlock()
 
 	log.Println("? WebSocket service stopping...")
-	ws.m.Close()
+	ws.M.Close()
 	log.Println("✓ WebSocket service stopped")
 }
 
 // Melody returns the underlying melody instance
 func (ws *WebSocketService) Melody() *melody.Melody {
-	return ws.m
+	return ws.M
 }
