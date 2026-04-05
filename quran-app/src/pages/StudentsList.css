@@ -1,0 +1,159 @@
+.students-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.students-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.students-page-header h1 {
+    margin: 0;
+    font-size: 28px;
+    color: #0f172a;
+}
+
+.students-page-header p {
+    margin: 6px 0 0;
+    color: #64748b;
+}
+
+.students-summary {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.students-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.students-state {
+    padding: 26px;
+    text-align: center;
+    color: #475569;
+}
+
+.students-error {
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
+.students-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.students-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 820px;
+}
+
+.students-table thead th {
+    background: #f8fafc;
+    color: #334155;
+    font-size: 13px;
+    text-align: right;
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.students-table tbody td {
+    padding: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.students-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.students-empty {
+    text-align: center;
+    color: #64748b;
+    padding: 24px;
+}
+
+.student-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 82px;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.student-status.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.student-status.inactive {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.student-status.archived {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.students-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.students-pagination button {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    border-radius: 8px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.students-pagination button:hover:not(:disabled) {
+    background: #f8fafc;
+}
+
+.students-pagination button.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff;
+}
+
+.students-pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .students-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .students-page-header h1 {
+        font-size: 23px;
+    }
+}

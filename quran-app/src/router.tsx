@@ -3,6 +3,7 @@ import Layout from '@/components/Layout/Layout'
 import { ProtectedRoute } from '@/components/ProtectedRoute'
 import Dashboard from '@/pages/Dashboard'
 import Login from '@/pages/Login'
+import StudentsList from '@/pages/StudentsList'
 
 // Define route configuration
 export const routes = [
@@ -22,11 +23,10 @@ export const routes = [
                 index: true,
                 element: <Dashboard />,
             },
-            // Add more routes here as pages are created
-            // {
-            //   path: 'students',
-            //   element: <StudentsPage />,
-            // },
+            {
+                path: 'students',
+                element: <StudentsList />,
+            },
             // {
             //   path: 'attendance',
             //   element: <AttendancePage />,
