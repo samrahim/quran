@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
+import { useTheme } from '@/contexts/ThemeContext'
 import './Topbar.css'
 
 interface Notification {
@@ -38,6 +39,7 @@ const mockNotifications: Notification[] = [
 export default function Topbar() {
     const navigate = useNavigate()
     const { user, logout } = useAuth()
+    const { isDark, toggleTheme } = useTheme()
     const [searchValue, setSearchValue] = useState('')
     const [showNotifications, setShowNotifications] = useState(false)
     const [showUserMenu, setShowUserMenu] = useState(false)
@@ -69,6 +71,7 @@ export default function Topbar() {
                 {/* Notifications */}
                 <div className="topbar-item notification-container">
                     <button
+                        type="button"
                         className="notification-btn"
                         onClick={() => {
                             setShowNotifications(!showNotifications)
@@ -130,14 +133,22 @@ export default function Topbar() {
 
                 {/* Messages */}
                 <div className="topbar-item">
-                    <button className="topbar-btn">
+                    <button type="button" className="topbar-btn">
                         <span className="message-icon">💬</span>
+                    </button>
+                </div>
+
+                {/* Theme Toggle */}
+                <div className="topbar-item">
+                    <button type="button" className="topbar-btn" onClick={toggleTheme} title="تبديل المظهر">
+                        <span className="theme-icon">{isDark ? '☀️' : '🌙'}</span>
                     </button>
                 </div>
 
                 {/* User Menu */}
                 <div className="topbar-item user-menu-container">
                     <button
+                        type="button"
                         className="user-menu-btn"
                         onClick={() => {
                             setShowUserMenu(!showUserMenu)
@@ -160,20 +171,20 @@ export default function Topbar() {
                             </div>
 
                             <div className="user-menu-items">
-                                <button className="user-menu-item">
+                                <button type="button" className="user-menu-item">
                                     <span className="menu-icon">👤</span>
                                     <span>الملف الشخصي</span>
                                 </button>
-                                <button className="user-menu-item">
+                                <button type="button" className="user-menu-item">
                                     <span className="menu-icon">⚙️</span>
                                     <span>الإعدادات</span>
                                 </button>
-                                <button className="user-menu-item">
-                                    <span className="menu-icon">🌙</span>
-                                    <span>الوضع الليلي</span>
+                                <button type="button" className="user-menu-item" onClick={toggleTheme}>
+                                    <span className="menu-icon">{isDark ? '☀️' : '🌙'}</span>
+                                    <span>{isDark ? 'الوضع النهاري' : 'الوضع الليلي'}</span>
                                 </button>
                                 <hr className="menu-divider" />
-                                <button className="user-menu-item logout" onClick={handleLogout}>
+                                <button type="button" className="user-menu-item logout" onClick={handleLogout}>
                                     <span className="menu-icon">🚪</span>
                                     <span>تسجيل الخروج</span>
                                 </button>
@@ -184,7 +195,7 @@ export default function Topbar() {
 
                 {/* Settings Icon */}
                 <div className="topbar-item">
-                    <button className="topbar-btn">
+                    <button type="button" className="topbar-btn">
                         <span className="settings-icon">⚙️</span>
                     </button>
                 </div>

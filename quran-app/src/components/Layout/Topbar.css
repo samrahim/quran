@@ -465,3 +465,87 @@
         height: 36px;
     }
 }
+
+:root[data-theme='dark'] .topbar {
+    background: #0f172a;
+    border-bottom-color: #1e293b;
+}
+
+:root[data-theme='dark'] .search-input {
+    background: #111827;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .search-input::placeholder,
+:root[data-theme='dark'] .search-icon,
+:root[data-theme='dark'] .dropdown-arrow,
+:root[data-theme='dark'] .notification-time,
+:root[data-theme='dark'] .user-email,
+:root[data-theme='dark'] .topbar-btn,
+:root[data-theme='dark'] .notification-btn {
+    color: #94a3b8;
+}
+
+:root[data-theme='dark'] .search-input:focus {
+    background: #0b1220;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+:root[data-theme='dark'] .topbar-btn:hover,
+:root[data-theme='dark'] .notification-btn:hover {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .user-menu-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .user-menu-btn:hover {
+    background: #334155;
+}
+
+:root[data-theme='dark'] .notification-dropdown,
+:root[data-theme='dark'] .user-dropdown {
+    background: #111827;
+    box-shadow: 0 16px 34px rgba(2, 6, 23, 0.7);
+}
+
+:root[data-theme='dark'] .dropdown-header,
+:root[data-theme='dark'] .dropdown-footer,
+:root[data-theme='dark'] .user-info-header,
+:root[data-theme='dark'] .menu-divider {
+    border-color: #1e293b;
+}
+
+:root[data-theme='dark'] .dropdown-header h3,
+:root[data-theme='dark'] .notification-message,
+:root[data-theme='dark'] .user-name-large,
+:root[data-theme='dark'] .user-menu-item {
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .notification-item {
+    border-bottom-color: #1e293b;
+}
+
+:root[data-theme='dark'] .notification-item:hover,
+:root[data-theme='dark'] .user-menu-item:hover {
+    background: #1e293b;
+}
+
+:root[data-theme='dark'] .notification-item.unread {
+    background: #172554;
+}
+
+:root[data-theme='dark'] .user-menu-item.logout {
+    color: #fca5a5;
+}
+
+:root[data-theme='dark'] .user-menu-item.logout:hover {
+    background: #7f1d1d;
+    color: #fecaca;
+}

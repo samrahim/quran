@@ -12,6 +12,22 @@
     overflow: hidden;
 }
 
+:root[data-theme='dark'] .layout-container {
+    background: #0b1220;
+}
+
+:root[data-theme='dark'] .layout-content {
+    scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+:root[data-theme='dark'] .layout-content::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+}
+
+:root[data-theme='dark'] .layout-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.35);
+}
+
 .layout-content {
     flex: 1;
     margin-top: 70px;

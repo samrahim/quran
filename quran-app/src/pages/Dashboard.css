@@ -502,3 +502,105 @@ tr:hover td {
         padding: 6px 8px;
     }
 }
+
+:root[data-theme='dark'] .stat-card,
+:root[data-theme='dark'] .card {
+    background: #111827;
+    border-color: #334155;
+    box-shadow: 0 2px 12px rgba(2, 6, 23, 0.55);
+}
+
+:root[data-theme='dark'] .card-head,
+:root[data-theme='dark'] th {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+:root[data-theme='dark'] .stat-val,
+:root[data-theme='dark'] .card-title,
+:root[data-theme='dark'] td,
+:root[data-theme='dark'] .bar-label,
+:root[data-theme='dark'] .progress-label,
+:root[data-theme='dark'] .notif-text {
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .stat-lbl,
+:root[data-theme='dark'] .bar-value,
+:root[data-theme='dark'] .progress-percent,
+:root[data-theme='dark'] .notif-info,
+:root[data-theme='dark'] .notif-warning,
+:root[data-theme='dark'] .notif-success {
+    color: #cbd5e1;
+}
+
+:root[data-theme='dark'] tbody tr {
+    background: #111827;
+}
+
+:root[data-theme='dark'] tr:hover td {
+    background: #1e293b;
+}
+
+:root[data-theme='dark'] td,
+:root[data-theme='dark'] th,
+:root[data-theme='dark'] .card-head {
+    border-color: #334155;
+}
+
+:root[data-theme='dark'] .bar-container {
+    background: #1e293b;
+}
+
+:root[data-theme='dark'] .bar-container:hover {
+    background: #334155;
+}
+
+:root[data-theme='dark'] .progress-bar-container {
+    background: #1e293b;
+}
+
+:root[data-theme='dark'] .notif-success {
+    background: #064e3b;
+    border-left-color: #34d399;
+}
+
+:root[data-theme='dark'] .notif-warning {
+    background: #78350f;
+    border-left-color: #fbbf24;
+}
+
+:root[data-theme='dark'] .notif-info {
+    background: #1e3a8a;
+    border-left-color: #60a5fa;
+}
+
+:root[data-theme='dark'] .bg {
+    background: #065f46;
+    color: #d1fae5;
+}
+
+:root[data-theme='dark'] .bb {
+    background: #1e3a8a;
+    color: #dbeafe;
+}
+
+:root[data-theme='dark'] .by {
+    background: #78350f;
+    color: #fef3c7;
+}
+
+:root[data-theme='dark'] .br {
+    background: #7f1d1d;
+    color: #fee2e2;
+}
+
+:root[data-theme='dark'] .bp {
+    background: #4c1d95;
+    color: #ede9fe;
+}
+
+:root[data-theme='dark'] .bgr {
+    background: #334155;
+    color: #e2e8f0;
+}

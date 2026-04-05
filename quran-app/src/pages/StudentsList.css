@@ -157,3 +157,64 @@
         font-size: 23px;
     }
 }
+
+:root[data-theme='dark'] .students-page-header h1 {
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .students-page-header p,
+:root[data-theme='dark'] .students-empty,
+:root[data-theme='dark'] .students-state {
+    color: #94a3b8;
+}
+
+:root[data-theme='dark'] .students-summary {
+    background: #1e3a8a;
+    color: #dbeafe;
+    border-color: #1d4ed8;
+}
+
+:root[data-theme='dark'] .students-card {
+    background: #111827;
+    border-color: #334155;
+}
+
+:root[data-theme='dark'] .students-table thead th {
+    background: #0f172a;
+    color: #cbd5e1;
+    border-bottom-color: #334155;
+}
+
+:root[data-theme='dark'] .students-table tbody td {
+    border-bottom-color: #1e293b;
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .students-table tbody tr:hover {
+    background: #1e293b;
+}
+
+:root[data-theme='dark'] .students-pagination {
+    border-top-color: #1e293b;
+}
+
+:root[data-theme='dark'] .students-pagination button {
+    border-color: #334155;
+    background: #0f172a;
+    color: #cbd5e1;
+}
+
+:root[data-theme='dark'] .students-pagination button:hover:not(:disabled) {
+    background: #1e293b;
+}
+
+:root[data-theme='dark'] .students-pagination button.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+}
+
+:root[data-theme='dark'] .students-error {
+    color: #fecaca;
+    background: #7f1d1d;
+}

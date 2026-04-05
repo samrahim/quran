@@ -545,3 +545,67 @@
         font-size: 13px;
     }
 }
+
+:root[data-theme='dark'] .login-form-section {
+    background: #0f172a;
+}
+
+:root[data-theme='dark'] .login-form-title {
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .login-form-subtitle,
+:root[data-theme='dark'] .form-label,
+:root[data-theme='dark'] .remember-me span,
+:root[data-theme='dark'] .login-footer p,
+:root[data-theme='dark'] .version {
+    color: #94a3b8;
+}
+
+:root[data-theme='dark'] .form-input {
+    background: #111827;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .form-input::placeholder {
+    color: #64748b;
+}
+
+:root[data-theme='dark'] .form-input:focus {
+    background: #0b1220;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+:root[data-theme='dark'] .password-toggle {
+    color: #94a3b8;
+}
+
+:root[data-theme='dark'] .password-toggle:hover {
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .forgot-password {
+    color: #93c5fd;
+}
+
+:root[data-theme='dark'] .forgot-password:hover {
+    color: #bfdbfe;
+}
+
+:root[data-theme='dark'] .demo-button {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .demo-button:hover:not(:disabled) {
+    background: #334155;
+}
+
+:root[data-theme='dark'] .login-error-message {
+    background: #7f1d1d;
+    color: #fecaca;
+    border-color: #991b1b;
+}
