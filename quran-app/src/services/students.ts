@@ -95,9 +95,15 @@ class StudentService {
 
   /**
    * Create a new student
+   * @param data Student creation data
+   * @param schoolId Optional school ID (required for super_admin users)
    */
-  async createStudent(data: CreateStudentRequest): Promise<Student> {
-    return apiService.post("/students", data);
+  async createStudent(
+    data: CreateStudentRequest,
+    schoolId?: string,
+  ): Promise<Student> {
+    const url = schoolId ? `/students?school_id=${schoolId}` : "/students";
+    return apiService.post(url, data);
   }
 
   /**

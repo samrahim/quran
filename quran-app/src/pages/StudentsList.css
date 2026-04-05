@@ -165,6 +165,25 @@
     color: #1f2937;
 }
 
+.students-filter-add-btn {
+    padding: 8px 14px;
+    background: #1d4ed8;
+    color: #fff;
+    border: 1px solid #1d4ed8;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-right: auto;
+}
+
+.students-filter-add-btn:hover {
+    background: #1e40af;
+    border-color: #1e40af;
+    box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
+}
+
 .students-table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -342,6 +361,18 @@
 :root[data-theme='dark'] .students-filter-reset:hover {
     background: #475569;
     color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .students-filter-add-btn {
+    background: #1e40af;
+    border-color: #1e40af;
+    color: #fff;
+}
+
+:root[data-theme='dark'] .students-filter-add-btn:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    box-shadow: 0 2px 4px rgba(30, 64, 175, 0.2);
 }
 
 :root[data-theme='dark'] .students-page-header p,

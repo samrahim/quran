@@ -4,6 +4,7 @@ import { ProtectedRoute } from '@/components/ProtectedRoute'
 import Dashboard from '@/pages/Dashboard'
 import Login from '@/pages/Login'
 import StudentsList from '@/pages/StudentsList'
+import CreateStudent from '@/pages/CreateStudent'
 
 // Define route configuration
 export const routes = [
@@ -26,6 +27,10 @@ export const routes = [
             {
                 path: 'students',
                 element: <StudentsList />,
+            },
+            {
+                path: 'students/create',
+                element: <CreateStudent />,
             },
             // {
             //   path: 'attendance',

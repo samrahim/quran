@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import studentService from '@/services/students'
 import type { Student } from '@/services/students'
 import './StudentsList.css'
@@ -17,6 +18,7 @@ const genderMap: Record<string, string> = {
 }
 
 export default function StudentsList() {
+    const navigate = useNavigate()
     const [students, setStudents] = useState<Student[]>([])
     const [total, setTotal] = useState(0)
     const [page, setPage] = useState(1)
@@ -80,7 +82,7 @@ export default function StudentsList() {
         if (!value) return '-'
         const date = new Date(value)
         if (Number.isNaN(date.getTime())) return '-'
-        return date.toLocaleDateString('ar-SA')
+        return date.toLocaleDateString('en-US')
     }
 
     const handleResetFilters = () => {
@@ -161,6 +163,14 @@ export default function StudentsList() {
 
                     <button type="button" className="students-filter-reset" onClick={handleResetFilters}>
                         ✕ إعادة تعيين
+                    </button>
+
+                    <button
+                        type="button"
+                        className="students-filter-add-btn"
+                        onClick={() => navigate('/students/create')}
+                    >
+                        ➕ إضافة طالب
                     </button>
                 </div>
             </div>

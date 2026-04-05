@@ -27,9 +27,25 @@ func (h *StudentHandler) Create(c *gin.Context) {
 	tx := middleware.TxFrom(c)
 	user := middleware.UserFrom(c)
 	schoolID, ok := resolveSchoolID(c)
+
+	// For super_admin users, allow school_id from query parameter or header
 	if !ok {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "super_admin must specify a school context"})
-		return
+		if schoolIDParam := c.Query("school_id"); schoolIDParam != "" {
+			if parsed, err := uuid.Parse(schoolIDParam); err == nil {
+				schoolID = parsed
+				ok = true
+			}
+		} else if schoolIDHeader := c.GetHeader("X-School-ID"); schoolIDHeader != "" {
+			if parsed, err := uuid.Parse(schoolIDHeader); err == nil {
+				schoolID = parsed
+				ok = true
+			}
+		}
+
+		if !ok {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "super_admin must specify a school context via ?school_id=<uuid> or X-School-ID header"})
+			return
+		}
 	}
 
 	var req model.CreateStudentRequest
